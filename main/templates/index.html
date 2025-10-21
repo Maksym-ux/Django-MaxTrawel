@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<!-- Hero section: full screen, fixed background, smooth fade-up animation -->
+<section class="relative w-full h-screen bg-center bg-cover bg-no-repeat bg-fixed flex flex-col items-center justify-center text-center text-white"
+         style="background-image: url('{% static 'images/1449996697.jpg' %}');">
+
+  <!-- затемнення -->
+  <div class="absolute inset-0 bg-black/50"></div>
+
+  <!-- контент -->
+  <div class="relative z-10 px-4 animate-fade-slide-up">
+    <h1 class="text-5xl md:text-6xl font-extrabold mb-6 drop-shadow-lg">
+      Międzynarodowe przesyłki lotnicze
+    </h1>
+    <p class="text-xl md:text-2xl max-w-2xl mx-auto mb-8 leading-relaxed drop-shadow-md">
+      Z Polski na cały świat — szybko, bezpiecznie i profesjonalnie.<br>
+      Obsługujemy przesyłki komercyjne i indywidualne.
+    </p>
+    <a href="/calculator/"
+       class="inline-block bg-blue-700 hover:bg-blue-800 text-white text-lg px-8 py-4 rounded-xl shadow-lg transition transform hover:scale-105">
+       Oblicz koszt wysyłki ✈️
+    </a>
+  </div>
+</section>
+
+<!-- Анімація -->
+<style>
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-slide-up {
+  animation: fadeSlideUp 1.3s ease-out forwards;
+}
+</style>
+
+
+
+<!-- Steps section -->
+<section class="mt-16 grid grid-cols-1 md:grid-cols-4 gap-6">
+  {% for step, title, desc in [
+      ('1', 'Wypełnij formularz', 'Podaj dane przesyłki.'),
+      ('2', 'Otrzymaj wycenę', 'System obliczy koszt dostawy.'),
+      ('3', 'Przekaż przesyłkę', 'Zorganizujemy odbiór.'),
+      ('4', 'Dostarczymy ją na miejsce', 'Bezpieczna dostawa do celu.')
+    ] %}
+    <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition">
+      <div class="text-blue-700 text-3xl font-bold mb-2">{{ step }}</div>
+      <h3 class="text-xl font-semibold mb-1">{{ title }}</h3>
+      <p class="text-gray-600 text-sm">{{ desc }}</p>
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+
